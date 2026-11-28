@@ -1,0 +1,94 @@
+inputs:
+  gaia4_epoch_astrometry:
+    file: ./gaia4_al_pyorbit.dat
+    kind: astrometry
+    models:
+      - gaia_astrometric_baseline
+      - gaia_astrometric_orbit
+    boundaries:
+      jitter: [0.0, 0.09]
+  gaia4_rv:
+    file: ./gaia4_rv.dat
+    kind: RV
+    models:
+      - radial_velocities
+    boundaries:
+      offset: [-200,200]
+      jitter: [0,50]
+common:
+  planets:
+    b:
+      orbit: keplerian
+      parametrization: Eastman2013
+      use_mass: False
+      use_inclination: True
+      boundaries:
+        P: [570.0, 580.0]          # days
+        #M_Me: [100.0, 10000.0]     # Earth masses
+        e: [0.0, 0.95]
+        mean_long: [0.0, 360.0]    # lambda(Tref), not M0
+        i: [0.0, 180.00]            # degrees
+        Omega: [300.0, 4000.0]        # degrees, north through east
+        K: [200,500]
+      spaces:
+        P: Linear
+        i: Cosine_Angle
+        K: Linear
+      priors:
+        P: ['Gaussian',550.0,20.0]
+  star:
+    star_parameters:
+      boundaries:
+        parallax: [5.0, 30.0]
+        offset_ra: [-100.0, 100.0]
+        offset_dec: [-100.0, 100.0]
+        pm_ra: [-200.0, 50.0]
+        pm_dec: [-50.0, 100.0]
+        mass: [0.6, 0.7]
+      priors:
+        mass: ['Gaussian', 0.644, 0.02]
+        radius: ['Gaussian', 0.634, 0.015]
+        pm_ra:  ['Gaussian', -75.412, 1]
+        pm_dec:  ['Gaussian', 18.063, 1]
+        parallax:  ['Gaussian', 13.5448, 1]
+models:
+  radial_velocities:
+    planets:
+      - b
+  gaia_astrometric_baseline:
+    model: gaiadr4_astrometric_baseline
+    scan_angle_column: scan_angle_deg
+    parallax_factor_column: parallax_factor_al
+    scan_angle_sign: 1.0
+    scan_angle_offset_deg: 0.0
+    parallax_factor_sign: 1.0
+  gaia_astrometric_orbit:
+    type: gaiadr4_astrometric_orbit
+    planets:
+      - b
+    scan_angle_column: scan_angle_deg
+    scan_angle_sign: 1.0
+    scan_angle_offset_deg: 0.0
+parameters:
+  # This is the ONE common epoch for mean_long, position offsets, proper motions,
+  # Gaia astrometry, and RVs. Every input time must use the same numerical basis.
+  Tref: 2457936.875 
+  cpu_threads : 60
+plot_parameters:
+  low_ram_plot: True
+  plot_split_threshold: 1000
+  model_step_size:
+    radial_velocities: 120 # in minutes
+solver:
+  pyde:
+    ngen: 100000
+    npop_mult: 4
+    use_threading_pool: True
+  emcee:
+    npop_mult: 4
+    nsteps:  50000
+    nburn: 30000
+    #nsave: 10000
+    thin: 100
+    use_threading_pool: True
+  recenter_bounds: True

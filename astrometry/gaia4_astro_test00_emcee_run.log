@@ -1,0 +1,244 @@
+
+:::---::: PyORBIT v12.0.0b0 :::---:::
+
+Python version in use:
+3.10.15 (main, Oct  3 2024, 07:27:34) [GCC 11.2.0]
+ *** Important behaviour change in v11.1.0 ***  The mean longitude now strictly follows its definition as the sum of the argument of pericenter(omega), the longitude of the nodes (Omega), and the mean anomaly at Tref. The default value for the longitude of the nodes (Omega) has been changed to 180 degrees. check the documentation for more details: https://pyorbit.readthedocs.io/ 
+
+reloaded_optimize:  False
+reloaded_pyde:  False
+reloaded_emcee:  False
+
+number of multiprocessing threads: 128
+multiprocessing method (should be fork):  fork
+
+parameters/safe_reload flag (must be True for tinygp):  False
+
+Opening:  gaia4_rv
+
+Adding common model of planet:  b
+*** planet b global parameters:
+    orbital model:  keplerian
+    orbital parametrization:  Eastman2013
+    mean longitude as free parameter (non-transiting planets or dynamical model):  True
+    default longitude of ascending node (when fixed):  180.0
+
+*** star star_parameters global parameters:
+    projected velocity vsin(i) is used as a free parameter when included in a model
+    density is computed from mass and radius
+
+====================================================================================================
+     Ids, spaces (s), boundaries (b) and priors (p) of the sampler parameters     
+====================================================================================================
+
+----- dataset:  gaia4_rv
+jitter_0      id:   5  s:Linear      b:[      0.0000,      50.0000]   p:Uniform   []
+jitter_1      id:   6  s:Linear      b:[      0.0000,      50.0000]   p:Uniform   []
+jitter_2      id:   7  s:Linear      b:[      0.0000,      50.0000]   p:Uniform   []
+offset_0      id:   8  s:Linear      b:[   -200.0000,     200.0000]   p:Uniform   []
+offset_1      id:   9  s:Linear      b:[   -200.0000,     200.0000]   p:Uniform   []
+offset_2      id:  10  s:Linear      b:[   -200.0000,     200.0000]   p:Uniform   []
+
+----- common model:  b
+P             id:   0  s:Linear      b:[    450.0000,     700.0000]   p:Gaussian   [550.  20.]
+K             id:   1  s:Linear      b:[    200.0000,     500.0000]   p:Gaussian   [370. 100.]
+sre_coso      id:   2  s:Linear      b:[     -1.0000,       1.0000]   p:Uniform   []
+sre_sino      id:   3  s:Linear      b:[     -1.0000,       1.0000]   p:Uniform   []
+mean_long     id:   4  s:Linear      b:[      0.0000,     360.0000]   p:Uniform   []
+e             derived (no id, space, bound)                           p:Uniform   [0.   0.95]
+omega         derived (no id, space, bound)                           p:Uniform   [0.0, 360.0]
+
+----- common model:  star_parameters
+mass          derived (no id, space, bound)                           p:Gaussian   [0.644 0.02 ]
+radius        derived (no id, space, bound)                           p:Gaussian   [0.634 0.015]
+
+Include priors:  True
+
+Reference Time Tref:  2457936.875
+
+Dimensions =  11
+Nwalkers =  44
+Moves =  {'stretch': 1.0}
+
+Using threading pool for PyDE: True
+PyDE running
+Boundaries redefined after PyDE output
+PyDE completed, it took          2.3 seconds
+
+====================================================================================================
+     Starting point of the sample/optimization routines    
+====================================================================================================
+
+----- dataset:  gaia4_rv
+jitter_0         5     14.439404 [    0.0000,    50.0000]
+jitter_1         6     16.149751 [    0.0000,    50.0000]
+jitter_2         7      0.201171 [    0.0000,    50.0000]
+offset_0         8    -68.246350 [ -200.0000,   200.0000]
+offset_1         9    -54.558947 [ -200.0000,   200.0000]
+offset_2        10     50.380985 [ -200.0000,   200.0000]
+
+----- common model:  b
+P                0    528.886989 [  450.0000,   700.0000]
+K                1    354.744000 [  200.0000,   500.0000]
+sre_coso         2     -0.527426 [   -1.0000,     1.0000]
+sre_sino         3     -0.020768 [   -1.0000,     1.0000]
+mean_long        4    230.963815 [   50.9638,   410.9638]
+
+----- common model:  star_parameters
+
+====================================================================================================
+     Starting point projected onto the model parameter space     
+====================================================================================================
+
+----- dataset:  gaia4_rv
+jitter_0             14.439404 
+jitter_1             16.149751 
+jitter_2              0.201171 
+offset_0            -68.246350 
+offset_1            -54.558947 
+offset_2             50.380985 
+
+
+----- common model:  b
+P                   528.886989 
+K                   354.744000 
+mean_long           230.963815 
+e                     0.278610 
+omega              -177.745030 
+
+----- common model:  star_parameters
+
+====================================================================================================
+     Derived parameters obtained from starting point     
+====================================================================================================
+
+----- common model: planet  b
+Planet name b: all mass values are _minimum masses_ M*sin(i)
+a_Rs                385.340256 
+M_Mj                 10.508684 
+M_Me               3340.649743 
+Tc              2458040.859729 
+a_AU_(M)              1.126995 
+a_AU_(rho,R)          1.121444 
+
+
+====================================================================================================
+     Statistics on the log-likelihood     
+====================================================================================================
+
+ LN probability:  -148.629487 
+
+====================================================================================================
+     ------------------------------------------------------------------------------------------     
+====================================================================================================
+
+
+
+*************************************************************
+
+Running emcee
+
+emcee version:  3.1.6
+Using threading pool for emcee: True
+
+
+Computing the autocorrelation time of the chains
+
+The chains are more than 50 times longer than the ACF, the estimate can be trusted
+
+Reference thinning used in the analysis: 100
+Maximum value of the integrated ACF: 5
+Step length used in the analysis: 5*nthin = 500
+
+Convergence criteria: less than 1% variation in ACF after 50 times the integrated ACF
+At least 50*ACF after convergence, 100*ACF would be ideal
+Negative values: not converged yet
+
+   sampler parameter              |    ACF   | ACF*nthin | converged at | nsteps/ACF | to 100*ACF
+                                  |          |           |              |            | 
+   gaia4_rv_jitter_0              |    3.05  |      305  |    19500     |     100    |       0 
+   gaia4_rv_jitter_1              |    3.17  |      317  |    19000     |      98    |     740 
+   gaia4_rv_jitter_2              |    3.20  |      320  |    18500     |      98    |     490 
+   gaia4_rv_offset_0              |    3.74  |      374  |    22500     |      74    |    9896 
+   gaia4_rv_offset_1              |    3.10  |      310  |    22000     |      90    |    3049 
+   gaia4_rv_offset_2              |    3.59  |      359  |    21000     |      81    |    6897 
+   b_P                            |    5.67  |      567  |    31000     |      33    |   37724 
+   b_K                            |    3.60  |      360  |    21500     |      79    |    7466 
+   b_sre_coso                     |    4.18  |      418  |    25000     |      60    |   16834 
+   b_sre_sino                     |    3.38  |      338  |    21500     |      84    |    5281 
+   b_mean_long                    |    5.64  |      564  |    31000     |      34    |   37438 
+
+All the chains have converged, but PyORBIT should keep running for about:
+9291 more steps to reach 50*ACF,
+12582 more steps to reach 100*ACF
+Suggested value for burnin: 22955
+
+Check the documentation for the correct interpretation of these results:
+https://pyorbit.readthedocs.io/running_pyorbit/terminal_output/#autocorrelation-analysis
+
+====================================================================================================
+     Statistics on the posterior of the sampler parameters     
+====================================================================================================
+
+----- dataset:  gaia4_rv
+jitter_0         5          20.5         -8.1           11   (15-84 p)   [    0.0000,    50.0000]
+jitter_1         6          22.7         -6.9          9.9   (15-84 p)   [    0.0000,    50.0000]
+jitter_2         7          13.1         -9.1           15   (15-84 p)   [    0.0000,    50.0000]
+offset_0         8           -65          -12           13   (15-84 p)   [ -200.0000,   200.0000]
+offset_1         9           -53          -15           15   (15-84 p)   [ -200.0000,   200.0000]
+offset_2        10            52          -15           15   (15-84 p)   [ -200.0000,   200.0000]
+
+----- common model:  b
+P                0           536          -17           18   (15-84 p)   [  450.0000,   700.0000]
+K                1           355          -18           21   (15-84 p)   [  200.0000,   500.0000]
+sre_coso         2        -0.534       -0.035        0.034   (15-84 p)   [   -1.0000,     1.0000]
+sre_sino         3        -0.025       -0.073        0.068   (15-84 p)   [   -1.0000,     1.0000]
+mean_long        4           253          -50           52   (15-84 p)   [   50.9638,   410.9638]
+
+----- common model:  star_parameters
+
+====================================================================================================
+     Statistics on the model parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- dataset:  gaia4_rv
+jitter_0                  20.5         -8.1           11    (15-84 p)
+jitter_1                  22.7         -6.9          9.9    (15-84 p)
+jitter_2                  13.1         -9.1           15    (15-84 p)
+offset_0                   -65          -12           13    (15-84 p)
+offset_1                   -53          -15           15    (15-84 p)
+offset_2                    52          -15           15    (15-84 p)
+
+
+----- common model:  b
+P                          536          -17           18    (15-84 p)
+K                          355          -18           21    (15-84 p)
+mean_long                  253          -50           52    (15-84 p)
+e                        0.291       -0.033        0.037    (15-84 p)
+omega                   -168.5         -8.4          345    (15-84 p)
+
+----- common model:  star_parameters
+
+====================================================================================================
+     Statistics on the derived parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- common model: planet  b
+Planet name b: all mass values are _minimum masses_ M*sin(i)
+Computing exact mass of the planet (mean of approximate mass distribution larger than 30.0 Me)
+a_Rs                       378          -13           13    (15-84 p)
+M_Mj                     10.24        -0.55         0.60    (15-84 p)
+M_Me                      3256         -174          192    (15-84 p)
+Tc                     2458040          -64          115    (15-84 p)
+a_AU_(M)                 1.121       -0.025        0.028    (15-84 p)
+a_AU_(rho,R)             1.115       -0.025        0.028    (15-84 p)
+
+
+====================================================================================================
+     ------------------------------------------------------------------------------------------     
+====================================================================================================
+
+
+
+emcee completed
+

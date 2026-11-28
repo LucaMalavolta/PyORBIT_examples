@@ -1,0 +1,504 @@
+
+:::---::: PyORBIT v12.0.0b0 :::---:::
+
+Python version in use:
+3.10.15 (main, Oct  3 2024, 07:27:34) [GCC 11.2.0]
+LaTeX disabled by default
+
+*** planet b global parameters:
+    orbital model:  keplerian
+    orbital parametrization:  Eastman2013
+    mean longitude as free parameter (non-transiting planets or dynamical model):  True
+    default longitude of ascending node (when fixed):  180.0
+    inclination replacing impact parameter as a free parameter:  True
+    planetary mass replacing RV semi-amplitude as a free parameter:  True
+        WARNING: You will need to use either inclination or impact parameter as free/fixed parameter
+    planetary semi-major axis computed from planet/star masses:  True
+       WARNING: this flag should be true only if you are fitting for planetary masses
+                and stellar density is not a free/fixed parameter (e.g. as in transit fitting)
+
+*** star star_parameters global parameters:
+    projected velocity vsin(i) is used as a free parameter when included in a model
+    density is computed from mass and radius
+*** model gaia_astrometric_baseline parameters:
+    scan_angle_column: scan_angle_deg
+    parallax_factor_column: parallax_factor_al
+    scan_angle_sign: 1
+    scan_angle_offset_deg: 0
+    parallax_factor_sign: 1
+
+*** model gaia_astrometric_orbit_b parameters:
+    WARNING: Astrometric orbit modelling requires the use of the stellar mass
+        This may cause a clash with models requiring stellar density and radius, e.g., RM modelling
+        At least TWO out of mass, radius, density of the star must be provided as priors
+        The use of a multivariate approach is strongly suggested
+        You can control the behaviour of mass/radius/density with the specific keywords
+        compute_mass, compute_radius, compute_density
+    scan_angle_column: scan_angle_deg
+    scan_angle_sign: 1
+    scan_angle_offset_deg: 0
+
+
+### PyORBIT version used in the analysis:  12.0.0b0
+
+ emcee version:  3.1.6
+
+ Reference Time Tref: 2457936.875
+
+ Data points:847
+ Dimensions: 21
+ Nwalkers:   84
+ Steps:      50000
+ Burn-in:    30000
+ Thin:       100
+
+
+Number of samplings: 16800
+
+Recomputing log-prior, it may take a while...
+
+ln-probability   distribution:    557.10       -3.52      2.97 (15-84 p) 
+ln-prior         distribution:    -75.73       -1.15      0.49 (15-84 p) 
+ln-likelihood    distribution:    633.11       -3.38      2.85 (15-84 p) 
+
+
+*** Information criteria using the likelihood distribution
+
+ BIC from distribution  (using likelihood)  =  -1124.64     -5.71    6.76 (15-84 p)
+ AIC from distribution  (using likelihood)  =  -1224.21     -5.71    6.76 (15-84 p)
+ AICc from distribution (using likelihood)  =  -1223.09     -5.71    6.76 (15-84 p)
+
+
+*** Information criteria using the median parameter set
+
+ ln_probability of Median solution =    566.28
+ ln_priors of Median solution      =    -75.07
+ ln_likelihood of Median solution  =    641.34
+
+ Median BIC  (using likelihood) =  -1141.11
+ Median AIC  (using likelihood) =  -1240.68
+ Median AICc (using likelihood) =  -1239.56
+
+
+*** Information criteria using the MAP parameter set
+
+ ln_probability of MAP solution =    565.37
+ ln_priors of MAP solution      =    -75.71
+ ln_likelihood of MAP solution  =    641.08
+
+ MAP BIC  (using likelihood)    =  -1140.59
+ MAP AIC  (using likelihood)    =  -1240.16
+ MAP AICc (using likelihood)    =  -1239.04
+
+ AIC suggested over AICs because NDATA ( 847 ) > 40 * NDIM ( 21 )
+
+****************************************************************************************************
+
+
+Computing the autocorrelation time of the chains
+
+***** WARNING ******
+The integrated autocorrelation time cannot be reliably estimated
+likely the chains are too short, and ACF analysis is not fully reliable
+emcee.autocorr.integrated_time tolerance lowered to 20
+If you still get a warning, you should drop these results entirely
+Chains too short to apply convergence criteria
+They should be at least 2700*nthin = 270000
+
+WARNING: ACF computation failed, no plot will be generated 
+
+
+====================================================================================================
+     Ids, spaces (s), boundaries (b) and priors (p) of the sampler parameters     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0      id:  14  s:Linear      b:[      0.0000,       0.0900]   p:Uniform   []
+
+----- dataset:  gaia4_rv
+jitter_0      id:  15  s:Linear      b:[      0.0000,      50.0000]   p:Uniform   []
+jitter_1      id:  16  s:Linear      b:[      0.0000,      50.0000]   p:Uniform   []
+jitter_2      id:  17  s:Linear      b:[      0.0000,      50.0000]   p:Uniform   []
+offset_0      id:  18  s:Linear      b:[   -200.0000,     200.0000]   p:Uniform   []
+offset_1      id:  19  s:Linear      b:[   -200.0000,     200.0000]   p:Uniform   []
+offset_2      id:  20  s:Linear      b:[   -200.0000,     200.0000]   p:Uniform   []
+
+----- common model:  b
+P             id:   0  s:Linear      b:[    570.0000,     580.0000]   p:Gaussian   [550.  20.]
+sre_coso      id:   1  s:Linear      b:[     -1.0000,       1.0000]   p:Uniform   []
+sre_sino      id:   2  s:Linear      b:[     -1.0000,       1.0000]   p:Uniform   []
+mean_long     id:   3  s:Linear      b:[     -7.9815,     352.0185]   p:Uniform   []
+M_Me          id:   4  s:Linear      b:[    100.0000,   10000.0000]   p:Uniform   []
+i             id:   5  s:Cosine_Angle b:[     -1.0000,       1.0000]   p:Uniform   []
+Omega         id:  12  s:Linear      b:[   1382.6967,    5082.6967]   p:Uniform   []
+e             derived (no id, space, bound)                           p:Uniform   [0.   0.95]
+omega         derived (no id, space, bound)                           p:Uniform   [0.0, 360.0]
+
+----- common model:  star_parameters
+mass          id:   6  s:Linear      b:[      0.6000,       0.7000]   p:Gaussian   [0.644 0.02 ]
+parallax      id:   7  s:Linear      b:[      5.0000,      30.0000]   p:Gaussian   [13.5448  1.    ]
+offset_ra     id:   8  s:Linear      b:[   -100.0000,     100.0000]   p:Uniform   []
+offset_dec    id:   9  s:Linear      b:[   -100.0000,     100.0000]   p:Uniform   []
+pm_ra         id:  10  s:Linear      b:[   -200.0000,      50.0000]   p:Gaussian   [-75.412   1.   ]
+pm_dec        id:  11  s:Linear      b:[    -50.0000,     100.0000]   p:Gaussian   [18.063  1.   ]
+radius        id:  13  s:Linear      b:[      0.0000,       2.0000]   p:Gaussian   [0.634 0.015]
+density       derived (no id, space, bound)                           p:Uniform   [0.0, 5.0]
+
+
+****************************************************************************************************
+****************************************************************************************************
+
+Confidence intervals (median value, 34.135th percentile from the median on the left and right side)
+
+====================================================================================================
+     Statistics on the posterior of the sampler parameters     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0        14        0.0491      -0.0045       0.0042   (15-84 p)   [    0.0000,     0.0900]
+
+----- dataset:  gaia4_rv
+jitter_0        15          27.6         -9.9           12   (15-84 p)   [    0.0000,    50.0000]
+jitter_1        16          18.8         -6.5          9.8   (15-84 p)   [    0.0000,    50.0000]
+jitter_2        17            30          -12           12   (15-84 p)   [    0.0000,    50.0000]
+offset_0        18         -43.9         -9.5           11   (15-84 p)   [ -200.0000,   200.0000]
+offset_1        19           -25          -12           12   (15-84 p)   [ -200.0000,   200.0000]
+offset_2        20            77          -16           14   (15-84 p)   [ -200.0000,   200.0000]
+
+----- common model:  b
+P                0        575.48        -0.98          1.2   (15-84 p)   [  570.0000,   580.0000]
+sre_coso         1        -0.534       -0.027        0.028   (15-84 p)   [   -1.0000,     1.0000]
+sre_sino         2        -0.197       -0.055        0.054   (15-84 p)   [   -1.0000,     1.0000]
+mean_long        3         171.9         -4.6          4.7   (15-84 p)   [   -7.9815,   352.0185]
+M_Me             4          3446         -109          103   (15-84 p)   [  100.0000, 10000.0000]
+i                5        -0.501       -0.030        0.031   (15-84 p)   [   -1.0000,     1.0000]
+Omega           12          3232        -1439         1439   (15-84 p)   [ 1382.6967,  5082.6967]
+
+----- common model:  star_parameters
+mass             6         0.644       -0.019        0.019   (15-84 p)   [    0.6000,     0.7000]
+parallax         7       13.6258      -0.0076       0.0076   (15-84 p)   [    5.0000,    30.0000]
+offset_ra        8       -0.0641      -0.0085       0.0078   (15-84 p)   [ -100.0000,   100.0000]
+offset_dec       9         0.132       -0.011        0.011   (15-84 p)   [ -100.0000,   100.0000]
+pm_ra           10      -75.5332      -0.0039       0.0037   (15-84 p)   [ -200.0000,    50.0000]
+pm_dec          11       17.9661      -0.0037       0.0037   (15-84 p)   [  -50.0000,   100.0000]
+radius          13         0.633       -0.015        0.016   (15-84 p)   [    0.0000,     2.0000]
+
+====================================================================================================
+     Statistics on the model parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0                0.0491      -0.0045       0.0042    (15-84 p)
+
+
+----- dataset:  gaia4_rv
+jitter_0                  27.6         -9.9           12    (15-84 p)
+jitter_1                  18.8         -6.5          9.8    (15-84 p)
+jitter_2                    30          -12           12    (15-84 p)
+offset_0                 -43.9         -9.5           11    (15-84 p)
+offset_1                   -25          -12           12    (15-84 p)
+offset_2                    77          -16           14    (15-84 p)
+
+
+----- common model:  b
+P                       575.48        -0.98          1.2    (15-84 p)
+mean_long                171.9         -4.6          4.7    (15-84 p)
+M_Me                      3446         -109          103    (15-84 p)
+i                        120.1         -2.0          2.0    (15-84 p)
+e                        0.326       -0.022        0.023    (15-84 p)
+omega                   -159.8         -5.7          5.9    (15-84 p)
+Omega                     3232        -1079         1079    (15-84 p)
+
+----- common model:  star_parameters
+mass                     0.644       -0.019        0.019    (15-84 p)
+parallax               13.6258      -0.0076       0.0076    (15-84 p)
+offset_ra              -0.0641      -0.0085       0.0078    (15-84 p)
+offset_dec               0.132       -0.011        0.011    (15-84 p)
+pm_ra                 -75.5332      -0.0039       0.0037    (15-84 p)
+pm_dec                 17.9661      -0.0037       0.0037    (15-84 p)
+radius                   0.633       -0.015        0.016    (15-84 p)
+density                   2.54        -0.20         0.20    (15-84 p)
+
+====================================================================================================
+     Statistics on the derived parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- common model: planet  b
+a_Rs                       397          -11           10    (15-84 p)
+M_Mj                     10.84        -0.34         0.32    (15-84 p)
+Tc                   2458429.7         -5.9          6.0    (15-84 p)
+a_AU_(M)                 1.176       -0.012        0.011    (15-84 p)
+a_AU_(rho,R)             1.169       -0.012        0.011    (15-84 p)
+
+
+====================================================================================================
+     ------------------------------------------------------------------------------------------     
+====================================================================================================
+
+
+
+****************************************************************************************************
+
+Parameters corresponding to the Maximum a Posteriori probability ( 565.4082685929402 )
+
+====================================================================================================
+     Statistics on the posterior of the sampler parameters     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0        14      0.050565 [    0.0000,     0.0900]
+
+----- dataset:  gaia4_rv
+jitter_0        15     28.587473 [    0.0000,    50.0000]
+jitter_1        16     13.857817 [    0.0000,    50.0000]
+jitter_2        17     29.798497 [    0.0000,    50.0000]
+offset_0        18    -36.425508 [ -200.0000,   200.0000]
+offset_1        19    -25.482879 [ -200.0000,   200.0000]
+offset_2        20     73.539095 [ -200.0000,   200.0000]
+
+----- common model:  b
+P                0    576.190871 [  570.0000,   580.0000]
+sre_coso         1     -0.526021 [   -1.0000,     1.0000]
+sre_sino         2     -0.233752 [   -1.0000,     1.0000]
+mean_long        3    176.464261 [   -7.9815,   352.0185]
+M_Me             4   3433.245562 [  100.0000, 10000.0000]
+i                5     -0.505414 [   -1.0000,     1.0000]
+Omega           12   3234.752205 [ 1382.6967,  5082.6967]
+
+----- common model:  star_parameters
+mass             6      0.647912 [    0.6000,     0.7000]
+parallax         7     13.620454 [    5.0000,    30.0000]
+offset_ra        8     -0.062398 [ -100.0000,   100.0000]
+offset_dec       9      0.132178 [ -100.0000,   100.0000]
+pm_ra           10    -75.533960 [ -200.0000,    50.0000]
+pm_dec          11     17.967569 [  -50.0000,   100.0000]
+radius          13      0.650142 [    0.0000,     2.0000]
+
+====================================================================================================
+     Statistics on the model parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0              0.050565 
+
+
+----- dataset:  gaia4_rv
+jitter_0             28.587473 
+jitter_1             13.857817 
+jitter_2             29.798497 
+offset_0            -36.425508 
+offset_1            -25.482879 
+offset_2             73.539095 
+
+
+----- common model:  b
+P                   576.190871 
+mean_long           176.464261 
+M_Me               3433.245562 
+i                   120.358871 
+e                     0.331338 
+omega              -156.040672 
+Omega              3234.752205 
+
+----- common model:  star_parameters
+mass                  0.647912 
+parallax             13.620454 
+offset_ra            -0.062398 
+offset_dec            0.132178 
+pm_ra               -75.533960 
+pm_dec               17.967569 
+radius                0.650142 
+density               2.357714 
+
+====================================================================================================
+     Statistics on the derived parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- common model: planet  b
+a_Rs                387.665659 
+M_Mj                 10.799963 
+Tc              2458426.966497 
+a_AU_(M)              1.178790 
+a_AU_(rho,R)          1.172599 
+
+
+====================================================================================================
+     ------------------------------------------------------------------------------------------     
+====================================================================================================
+
+
+
+****************************************************************************************************
+
+Parameters corresponding to the sample closest to the median values ( 564.088847903804 )
+
+====================================================================================================
+     Statistics on the posterior of the sampler parameters     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0        14      0.048967 [    0.0000,     0.0900]
+
+----- dataset:  gaia4_rv
+jitter_0        15     27.212843 [    0.0000,    50.0000]
+jitter_1        16     13.497057 [    0.0000,    50.0000]
+jitter_2        17     32.081734 [    0.0000,    50.0000]
+offset_0        18    -46.114321 [ -200.0000,   200.0000]
+offset_1        19    -30.135913 [ -200.0000,   200.0000]
+offset_2        20     86.289792 [ -200.0000,   200.0000]
+
+----- common model:  b
+P                0    575.125434 [  570.0000,   580.0000]
+sre_coso         1     -0.514938 [   -1.0000,     1.0000]
+sre_sino         2     -0.225336 [   -1.0000,     1.0000]
+mean_long        3    174.356953 [   -7.9815,   352.0185]
+M_Me             4   3519.941563 [  100.0000, 10000.0000]
+i                5     -0.498710 [   -1.0000,     1.0000]
+Omega           12   3593.087016 [ 1382.6967,  5082.6967]
+
+----- common model:  star_parameters
+mass             6      0.648661 [    0.6000,     0.7000]
+parallax         7     13.628245 [    5.0000,    30.0000]
+offset_ra        8     -0.066957 [ -100.0000,   100.0000]
+offset_dec       9      0.128476 [ -100.0000,   100.0000]
+pm_ra           10    -75.535359 [ -200.0000,    50.0000]
+pm_dec          11     17.966226 [  -50.0000,   100.0000]
+radius          13      0.630440 [    0.0000,     2.0000]
+
+====================================================================================================
+     Statistics on the model parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- dataset:  gaia4_epoch_astrometry
+jitter_0              0.048967 
+
+
+----- dataset:  gaia4_rv
+jitter_0             27.212843 
+jitter_1             13.497057 
+jitter_2             32.081734 
+offset_0            -46.114321 
+offset_1            -30.135913 
+offset_2             86.289792 
+
+
+----- common model:  b
+P                   575.125434 
+mean_long           174.356953 
+M_Me               3519.941563 
+i                   119.914718 
+e                     0.315938 
+omega              -156.365906 
+Omega              3593.087016 
+
+----- common model:  star_parameters
+mass                  0.648661 
+parallax             13.628245 
+offset_ra            -0.066957 
+offset_dec            0.128476 
+pm_ra               -75.535359 
+pm_dec               17.966226 
+radius                0.630440 
+density               2.588732 
+
+====================================================================================================
+     Statistics on the derived parameters obtained from the posteriors samples     
+====================================================================================================
+
+----- common model: planet  b
+a_Rs                399.441751 
+M_Mj                 11.072683 
+Tc              2458423.811029 
+a_AU_(M)              1.177938 
+a_AU_(rho,R)          1.171604 
+
+
+====================================================================================================
+     ------------------------------------------------------------------------------------------     
+====================================================================================================
+
+
+
+****************************************************************************************************
+
+Note: stellar mass, radius and density provided independently, 
+    no check for consistency among posteriors is performed
+
+Plot FLAT chain 
+
+****************************************************************************************************
+
+Plotting full_correlation plot with pygtc
+
+****************************************************************************************************
+
+Plotting the chains... 
+
+****************************************************************************************************
+
+Plotting the Gelman-Rubin traces... 
+
+    Gelman-Rubin:    14     1.061594 gaia4_epoch_astrometry_jitter_0 
+    Gelman-Rubin:    15     1.076611 gaia4_rv_jitter_0 
+    Gelman-Rubin:    16     1.058099 gaia4_rv_jitter_1 
+    Gelman-Rubin:    17     1.088591 gaia4_rv_jitter_2 
+    Gelman-Rubin:    18     1.070210 gaia4_rv_offset_0 
+    Gelman-Rubin:    19     1.081801 gaia4_rv_offset_1 
+    Gelman-Rubin:    20     1.071284 gaia4_rv_offset_2 
+    Gelman-Rubin:     0     1.061051 b_P 
+    Gelman-Rubin:     1     1.074835 b_sre_coso 
+    Gelman-Rubin:     2     1.071734 b_sre_sino 
+    Gelman-Rubin:     3     1.054416 b_mean_long 
+    Gelman-Rubin:     4     1.058271 b_M_Me 
+    Gelman-Rubin:     5     1.078326 b_i 
+    Gelman-Rubin:    12     1.522091 b_Omega 
+    Gelman-Rubin:     6     1.047904 star_parameters_mass 
+    Gelman-Rubin:     7     1.067130 star_parameters_parallax 
+    Gelman-Rubin:     8     1.075898 star_parameters_offset_ra 
+    Gelman-Rubin:     9     1.078732 star_parameters_offset_dec 
+    Gelman-Rubin:    10     1.070166 star_parameters_pm_ra 
+    Gelman-Rubin:    11     1.069005 star_parameters_pm_dec 
+    Gelman-Rubin:    13     1.063963 star_parameters_radius 
+
+****************************************************************************************************
+
+Plotting the common models corner plots
+    Common model:  b
+    Common model:  star_parameters
+
+****************************************************************************************************
+
+Plotting the dataset + models corner plots 
+
+    Dataset:  gaia4_epoch_astrometry     model:  gaia_astrometric_baseline  corner plot  starting 
+    Dataset:  gaia4_epoch_astrometry     model:  gaia_astrometric_baseline  corner plot  done 
+    Dataset:  gaia4_epoch_astrometry     model:  gaia_astrometric_orbit_b  corner plot  starting 
+    Dataset:  gaia4_epoch_astrometry     model:  gaia_astrometric_orbit_b  corner plot  done 
+    Dataset:  gaia4_rv     model:  radial_velocities_b  corner plot  starting 
+    Dataset:  gaia4_rv     model:  radial_velocities_b  corner plot  done 
+
+****************************************************************************************************
+
+Saving the planet parameter samplings to files (with plots)
+
+****************************************************************************************************
+
+Saving all the parameter samplings to files (with plots)
+
+****************************************************************************************************
+
+Computing the models for plot/data writing
+
+No model plot will be generated for dataset gaia4_epoch_astrometry (type: astrometry) 
+    Dataset: gaia4_rv             step size for model plot: 0.49926 days (718.94 minutes), # points: 1255
+
+Combined BJD array built with 1255 data points
+    Dataset gaia4_rv             combined BJD array built with 1255 data points
+
+Writing the plots 
+Writing the   data files 
+Writing the  MAP_ data files 
+Writing the  sampleMED_ data files 
+
+****************************************************************************************************
+
