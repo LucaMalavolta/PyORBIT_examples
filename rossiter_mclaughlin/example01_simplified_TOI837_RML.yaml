@@ -1,0 +1,83 @@
+inputs:
+  RMdata:
+    file: TOI837_dataset/TOI837_RV_ESPRESSO_RM.dat
+    kind: RV
+    models:
+      - rossiter_mclaughlin
+      - polynomial_trend
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        lambda: [0, 360]
+      spaces:
+        P: Linear
+        K: Linear
+      fixed:
+        P: 8.3249059
+        Tc: 2290.21598
+        b: 0.9522
+        R_Rs: 0.0831
+  spectrograph:
+    priors:
+      instrumental_broadening: ['Gaussian', 0.91, 0.01]
+      macroturbulence: ['Gaussian', 1.00, 0.10]
+      measured_ccf_width: ['Gaussian', 23, 1.0]
+    rv_min: -60.
+    rv_max: 60
+    rv_step: 0.5
+  star:
+    star_parameters:
+      use_stellar_rotation: True
+      use_cosine_stellar_inclination: True
+      convective_order: 0
+      priors:
+        radius: ['Gaussian', 1.036, 0.015] #damasso
+        mass: ['Gaussian', 1.109, 0.05] #damasso
+        density: ['Gaussian', 1.078, 0.028] #damasso
+        v_sini: ['Gaussian', 16.5, 1.3] #damasso
+        rotation_period: ['Gaussian', 3.002, 0.016] #TESS light curve
+      boundaries:
+        rotation_period: [0.0, 5.0]
+    limb_darkening: #HARPS-N
+      type: ld_quadratic
+      priors:
+        ld_c1: ['Gaussian',0.529,0.1] #LDTK
+        ld_c2: ['Gaussian',0.15,0.10]
+  polynomial_trend:
+    type: polynomial_trend
+    order: 2
+    boundaries:
+      poly_c1: [-500,500]
+      poly_c2: [-500,500]
+models:
+  # radial_velocities:
+  #   planets:
+  #     - b
+  rossiter_mclaughlin:
+    model: rossitermclaughlin
+    common: spectrograph
+    limb_darkening: limb_darkening
+    # supersample_factor: 5
+    planets:
+      - b
+
+parameters:
+  Tref: 3730.0
+  cpu_threads: 256
+  low_ram_plot: True
+  # safe_reload: True
+  rv_loglike_samplings: 10000
+solver:
+  pyde:
+    ngen: 100000
+    npop_mult: 4
+  emcee:
+    npop_mult: 4
+    nsteps: 200000
+    nsave: 25000
+    nburn: 50000
+    thin: 100
+  recenter_bounds: True
