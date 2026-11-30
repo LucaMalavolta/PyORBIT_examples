@@ -1,0 +1,117 @@
+inputs:
+  RVdata:
+    file: dataset/TOI5398_RV_HARPN.dat
+    kind: radial_velocity
+    models:
+      - rv_planets
+      - gp_multidimensional
+    boundaries:
+      jitter: [0,10]
+      offset: [-9454,-9414]
+  BISdata:
+    file: dataset//TOI5398_BIS_HARPN.dat
+    kind: BIS
+    models:
+      - gp_multidimensional
+    boundaries:
+      jitter: [5,25]
+      offset: [-5,25]
+  RHKdata:
+    file: dataset/TOI5398_RHK_HARPN.dat
+    kind: logR_HK
+    models:
+      - gp_multidimensional
+    boundaries:
+      jitter: [0,0.05]
+      offset: [-4.43,-4.40]
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        P: [10.588, 10.592] #allargati
+        K: [0, 30.0]
+        Tc: [59616.488, 59616.498]
+        #e: [0.0, 0.01]
+      priors:
+        P: ['Gaussian', 10.59049, 0.00002] #Asiago-TESS-corrected
+        Tc: ['Gaussian', 59616.4921, 0.0003] #Asiago-TESS-corrected
+        #e: ['Gaussian', 0.00, 0.098] # Van Eylen 2019
+      fixed:
+        i: [89.6, 0.3]
+      spaces:
+        K: Linear
+        P: Linear
+    c:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        P: [4.768, 4.802]
+        K: [0.00, 30.0]
+        Tc: [59628.614, 59628.622]
+        #e: [0.0, 0.01]
+      priors:
+        P: ['Gaussian', 4.7734, 0.0004] #TESS-corrected
+        Tc: ['Gaussian', 59628.6188, 0.0010] #TESS-corrected
+        #e: ['Gaussian', 0.00, 0.098]
+      fixed:
+        i: [89.1, 0.8]
+      spaces:
+        K: Linear
+        P: Linear
+  activity:
+    boundaries:
+      matern32_scale: [1.0, 100.0]
+  star:
+    star_parameters:
+      priors:
+        radius: ['Gaussian', 1.053, 0.041]
+        mass: ['Gaussian', 1.113, 0.143]
+        density: ['Gaussian', 0.953, 0.186]
+models:
+  rv_planets:
+    planets:
+      - b
+      - c
+  gp_multidimensional:
+    model: tinygp_multidimensional_matern32
+    common: activity
+    RVdata:
+      boundaries:
+        matern32_multigp_sigma: [0.0, 50.0]
+        matern32_multigp_sigma_deriv: [-20.0, 20.0]
+      derivative: True
+    BISdata:
+      boundaries:
+        matern32_multigp_sigma: [-20.0, 20.0]
+        matern32_multigp_sigma_deriv: [-20.0, 20.0]
+      derivative: False
+    RHKdata:
+      boundaries:
+        matern32_multigp_sigma: [-0.05, 0.05]
+      derivative: False
+parameters:
+  Tref: 59600.0
+  use_tex: False
+  safe_reload: True
+  low_ram_plot: True
+  rv_loglike_samplings: 10000
+  mgic_samplings: 10000
+solver:
+  pyde:
+    ngen: 50000
+    npop_mult: 4
+    #use_threading_pool: False
+  emcee:
+    npop_mult: 4
+    nsteps:  100000
+    nburn: 25000
+    nsave: 1000
+    thin: 200
+    #use_threading_pool: False
+  nested_sampling:
+    nlive: 1000
+    #num_repeats_mult: 5
+    #sampling_efficiency: 0.30
+  recenter_bounds: True
