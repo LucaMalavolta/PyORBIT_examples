@@ -1,14 +1,14 @@
 inputs:
   LCdata_TESS:
     file: datasets/HD189733_TESS_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model
   Bouchy2005_RV01_noRML:
     file: datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
 common:
   planets:
     b:
@@ -30,7 +30,7 @@ common:
       model: ld_quadratic
       parametrization: Kipping
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
   lc_model:

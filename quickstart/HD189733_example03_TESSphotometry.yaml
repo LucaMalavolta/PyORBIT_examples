@@ -1,7 +1,7 @@
 inputs:
   LCdata_TESS:
     file: datasets/HD189733_TESS_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model
 common:

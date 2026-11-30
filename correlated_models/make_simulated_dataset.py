@@ -38,10 +38,10 @@ fileout_dat = open('dataset_dat.dat', 'w')
 fileout_anc = open('dataset_anc.dat', 'w')
 
 fileout_dat.write('# time flux flux_err jitter offset subset \n')
-fileout_anc.write('# time flux flux_err jitter offset subset \n')
+fileout_anc.write('# time corr\n')
 
 for b, v, a in zip (x_obs, y_obs, z_mod):
     fileout_dat.write('{0:12f} {1:12f} 1.00 0  0 -1 \n'.format(b,v))
-    fileout_anc.write('{0:12f} {1:12f} 1.00 0  0 -1 \n'.format(b,a))
+    fileout_anc.write('{0:12f} {1:12f}\n'.format(b,a))
 fileout_dat.close()
 fileout_anc.close()

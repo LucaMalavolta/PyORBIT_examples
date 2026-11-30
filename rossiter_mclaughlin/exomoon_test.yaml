@@ -1,7 +1,7 @@
 inputs:
   RMdata:
     file: TOI837_dataset/TOI837_RV_ESPRESSO_RM.dat
-    kind: RV
+    kind: radial_velocity
     models:
       - rossiter_mclaughlin
 common:
@@ -57,11 +57,11 @@ common:
 
 
 models:
-  # radial_velocities:
+  # rv_planets:
   #   planets:
   #     - b
   rossiter_mclaughlin:
-    kind: rossitermclaughlin_exomoon
+    model: rossitermclaughlin_exomoon
     star_parameters: star_parameters
     planet: b
     exomoon: I

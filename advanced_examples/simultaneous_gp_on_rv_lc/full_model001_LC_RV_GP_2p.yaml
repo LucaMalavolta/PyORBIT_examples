@@ -1,30 +1,30 @@
 inputs:
   LC_K2_c12:
     file: datasets/K2-141_K2_KSFF_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_k2
       - spleaf_esp
       - normalization_factor
   LC_TESS_s42:
     file:  datasets/K2-141_TESS_s42_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_tess
       - spleaf_esp
       - normalization_factor
   LC_TESS_s70:
     file:  datasets/K2-141_TESS_s70_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_tess
       - spleaf_esp
       - normalization_factor
   RVdata:
     file: datasets/K2-141_RV_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - gp_multidimensional
   BISdata:
     file: datasets/K2-141_BIS_PyORBIT.dat
@@ -85,22 +85,22 @@ common:
         ld_c2: ['Gaussian', 0.10, 0.10]
 models:
   lc_model_k2:
-    kind: pytransit_transit
+    model: pytransit_transit
     limb_darkening: limb_darkening_k2
     planets:
       - b
       - c
   lc_model_tess:
-    kind: pytransit_transit
+    model: pytransit_transit
     limb_darkening: limb_darkening_tess
     planets:
       - b
       - c
   normalization_factor:
-    kind: local_normalization_factor
+    model: local_normalization_factor
     boundaries:
       n_factor: [0.9, 1.1]
-  radial_velocities:
+  rv_planets:
     planets:
       - b
       - c

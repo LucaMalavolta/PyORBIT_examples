@@ -1,9 +1,9 @@
 inputs:
   RV_data:
     file: HAT-P-11_RVs_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - tinygp_quasiperiodic_squaredexponential
   Sindex_data:
     file: HAT-P-11_Sindex_PyORBIT.dat
@@ -43,7 +43,7 @@ common:
         radius: ['Gaussian', 0.76, 0.01]
         density: ['Gaussian', 1.96, 0.16]
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
   tinygp_quasiperiodic_squaredexponential:

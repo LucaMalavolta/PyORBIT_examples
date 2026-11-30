@@ -1,9 +1,9 @@
 inputs:
   gaia4_rv:
     file: ./gaia4_rv.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
     boundaries:
       offset: [-200,200]
       jitter: [0,50]
@@ -39,7 +39,7 @@ common:
         mass: ['Gaussian', 0.644, 0.02]
         radius: ['Gaussian', 0.634, 0.015]
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
 parameters:

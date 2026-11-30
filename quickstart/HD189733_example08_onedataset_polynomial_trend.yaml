@@ -1,9 +1,9 @@
 inputs:
   Bouchy2005_RV01_noRML:
     file: datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - polynomial_trend
 common:
   planets:
@@ -22,7 +22,7 @@ common:
       poly_c1: [-10., 10.0]
       poly_c2: [-10., 10.]
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
 parameters:

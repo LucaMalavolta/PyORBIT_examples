@@ -9,9 +9,9 @@ inputs:
       jitter: [0.0, 0.09]
   gaia4_rv:
     file: ./gaia4_rv.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
     boundaries:
       offset: [-200,200]
       jitter: [0,50]
@@ -52,7 +52,7 @@ common:
         pm_dec:  ['Gaussian', 18.063, 1]
         parallax:  ['Gaussian', 13.5448, 1]
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
   gaia_astrometric_baseline:

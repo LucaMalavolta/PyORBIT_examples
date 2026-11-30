@@ -1,19 +1,19 @@
 inputs:
   Bouchy2005_RV01_noRML:
     file: datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
   Winn2006_RV02_noRML:
     file: datasets/Winn2006_RV02_noRML_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
   Boisse2009_RV03_noRML:
     file: datasets/Boisse2009_RV03_noRML_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
 common:
   planets:
     b:
@@ -28,7 +28,7 @@ common:
       priors:
         mass: ['Gaussian', 0.806, 0.048]
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
 parameters:

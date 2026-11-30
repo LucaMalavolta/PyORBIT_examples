@@ -1,9 +1,9 @@
 inputs:
   RVdata:
     file: WASP84_RVs.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - harmonics
 common:
   planets:
@@ -36,7 +36,7 @@ common:
         radius: ['Gaussian', 0.748, 0.015] # Values from Isochrone fit analysis
         mass: ['Gaussian', 0.842, 0.03] # Values from Isochrone fit analysis
 models:
-  radial_velocities:
+  rv_planets:
     planets: b
   harmonics:
     common: harmonics

@@ -1,9 +1,9 @@
 inputs:
   RVdata:
     file: datasets/K2-141_RV_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - gp_multidimensional
   BISdata:
     file: datasets/K2-141_BIS_PyORBIT.dat
@@ -58,7 +58,7 @@ common:
         radius: ['Gaussian', 0.681, 0.018]
         density: ['Gaussian', 2.65, 0.08]
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
       - c

@@ -1,7 +1,7 @@
 inputs:
   LCdata_inst00:
     file: twoplanets_transits/WASP47_simulated_instrument00.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model
 common:
@@ -37,7 +37,7 @@ common:
         radius:  ['Gaussian', 1.15, 0.04]
         density: ['Gaussian', 0.70, 0.10]
     limb_darkening:
-      kind: limb_darkening
+      model: limb_darkening
       type: ld_quadratic
       priors:
         ld_c1: ['Gaussian', 0.50 ,0.05]

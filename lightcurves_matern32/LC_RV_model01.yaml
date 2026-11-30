@@ -1,41 +1,41 @@
 inputs:
   LCdata_TESS:
     file: datasets/TESS_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_tess
       - normalization_factor
   LCdata_ASIAGO:
     file:  datasets/ASIAGO_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_asiago
       - normalization_factor
   LCdata_CROW1:
     file:  datasets/CROW1_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_crow
       - celerite2_matern32_crow
       - normalization_factor
   LCdata_CROW2:
     file:  datasets/CROW2_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_crow
       - celerite2_matern32_crow
       - normalization_factor
   LCdata_CROW3:
     file:  datasets/CROW3_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_crow
       - celerite2_matern32_crow
       - normalization_factor
   RVdata_HARPN:
     file: datasets/HARPN_PyORBIT.dat
-    kind: RV
-    models: radial_velocities
+    kind: radial_velocity
+    models: rv_planets
 common:
   planets:
     b:
@@ -57,15 +57,15 @@ common:
         radius: ['Gaussian', 1.85, 0.01]
         density: ['Gaussian', 0.215, 0.009]
     limb_darkening_tess:
-      kind: limb_darkening
+      model: limb_darkening
       type: ld_quadratic
       parametrization: Kipping
     limb_darkening_asiago:
-      kind: limb_darkening
+      model: limb_darkening
       type: ld_quadratic
       parametrization: Kipping
     limb_darkening_crow:
-      kind: limb_darkening
+      model: limb_darkening
       type: ld_quadratic
       parametrization: Kipping
   #normalization_factor:
@@ -77,31 +77,31 @@ common:
   #  type: common_jitter
 models:
   normalization_factor:
-    type: local_normalization_factor
+    model: local_normalization_factor
     boundaries:
       n_factor: [0.8, 1.2]
   celerite2_matern32_crow:
-    type: celerite2_matern32
+    model: celerite2_matern32
     use_shared_hyperparameters: True
   lc_model_tess:
-    kind: batman_transit
+    model: batman_transit
     limb_darkening: limb_darkening_tess
     planets: b
     supersample_factor: 10
     exposure_time: 1800.00
   lc_model_asiago:
-    kind: batman_transit
+    model: batman_transit
     limb_darkening: limb_darkening_asiago
     planets: b
     supersample_factor: 1
     exposure_time: 120.00
   lc_model_crow:
-    kind: batman_transit
+    model: batman_transit
     limb_darkening: limb_darkening_crow
     planets: b
     supersample_factor: 1
     exposure_time: 120.00
-  radial_velocities:
+  rv_planets:
     planets: b
 parameters:
   Tref: 0000.00

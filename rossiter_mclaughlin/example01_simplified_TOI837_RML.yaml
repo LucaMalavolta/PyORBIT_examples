@@ -1,7 +1,7 @@
 inputs:
   RMdata:
     file: TOI837_dataset/TOI837_RV_ESPRESSO_RM.dat
-    kind: RV
+    kind: radial_velocity
     models:
       - rossiter_mclaughlin
       - polynomial_trend
@@ -53,7 +53,7 @@ common:
       poly_c1: [-500,500]
       poly_c2: [-500,500]
 models:
-  # radial_velocities:
+  # rv_planets:
   #   planets:
   #     - b
   rossiter_mclaughlin:

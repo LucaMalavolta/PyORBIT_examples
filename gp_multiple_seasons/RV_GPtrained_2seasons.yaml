@@ -1,9 +1,9 @@
 inputs:
   RVdata_s01:
     file: datasets/TOI1807_RV_s01_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - gp_quasiperiodic_s01
       - common_offset_RV
   BISdata_s01:
@@ -20,9 +20,9 @@ inputs:
       - common_offset_logRHK
   RVdata_s02:
     file: datasets/TOI1807_RV_s02_PyORBIT.dat
-    kind: RV
+    kind: radial_velocity
     models:
-      - radial_velocities
+      - rv_planets
       - gp_quasiperiodic_s02
       - common_offset_RV
   BISdata_s02:
@@ -82,7 +82,7 @@ common:
   common_offset_logRHK:
     model: common_offset
 models:
-  radial_velocities:
+  rv_planets:
     planets:
       - b
   gp_quasiperiodic_s01:
