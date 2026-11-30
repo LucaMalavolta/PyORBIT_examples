@@ -1,0 +1,100 @@
+inputs:
+  LCdata_sector48:
+    file: dataset/TOI5398_sector48_PDCSAP.dat
+    kind: Phot
+    models:
+      - lc_model
+      - dilution_factor
+      - celerite2_activity
+      - normalization_factor
+common:
+  planets:
+    c:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        Tc: [2459628.5, 2459628.7]
+        P: [4.771, 4.774]
+        b: [0,1]
+        R_Rs: [0.00, 0.05]
+      spaces:
+        P: Linear
+    b:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        Tc: [2459616.491, 2459616.493]
+        P:  [10.589, 10.591]
+        b: [0,1.0]
+        R_Rs: [0.00, 0.15]
+      spaces:
+        P: Linear
+  star:
+    star_parameters:
+      priors:
+        radius: ['Gaussian', 1.051, 0.013]
+        density: ['Gaussian', 0.96, 0.165]
+        #rotation_period: ['Gaussian',7.34, 0.05]
+    limb_darkening:
+      model: ld_quadratic
+      parametrization: Kipping
+      #priors:
+      #  ld_c1: ['Gaussian',0.14, 0.13]
+      # ld_c2: ['Gaussian',0.34, 0.23]
+    dilution_factor:
+      model: dilution_factor
+      priors:
+        d_factor: ['Gaussian', 0.00735, 0.00005]
+  activity:
+    boundaries:
+      Prot: [5.0, 10.0]
+      rot_Q0: [0.1, 100.0]
+      rot_deltaQ: [0.1, 100.0]
+      rot_fmix: [0.01, 1.0]
+    priors:
+      Prot: ['Gaussian', 7.18, 0.21]
+models:
+  celerite2_activity:
+    model: celerite2_granulation_oscillation_rotation
+    common: activity
+    granulation_kernels: 2
+    oscillation_kernels: 1
+    common_amplitudes: False
+    boundaries:
+      rot_sigma: [1e-6, 1.0]
+      grn_k0_sigma: [1e-6, 1.0]
+      grn_k1_sigma: [1e-6, 1.0]
+      osc_k0_sigma: [1e-6, 1.0]
+  normalization_factor:
+    model: normalization_factor
+    boundaries:
+      n_factor: [0.9, 1.1]
+    spaces:
+      n_factor: Linear
+  lc_model:
+    kind: batman_transit #_with_ttv
+    planets:
+      - b
+      - c
+    limb_darkening: limb_darkening
+    supersample_factor: 1
+    exposure_time: 120.00  
+parameters:
+  Tref: 2459600
+  use_tex: False
+  safe_reload: False
+solver:
+  pyde:
+    ngen: 50000
+    npop_mult: 4
+  emcee:
+    npop_mult: 4
+    nsteps: 100000
+    nburn: 25000
+    nsave: 10000
+    thin: 100
+  nested_sampling:
+    nlive: 1000
+    #num_repeats_mult: 5
+    #sampling_efficiency: 0.30
+  recenter_bounds: True
