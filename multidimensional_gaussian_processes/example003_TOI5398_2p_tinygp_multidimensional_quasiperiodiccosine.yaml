@@ -113,7 +113,7 @@ models:
 parameters:
   Tref: 59600.0
   use_tex: False
-  safe_reload:True
+  safe_reload: True
   low_ram_plot: True
   rv_loglike_samplings: 10000
   mgic_samplings: 10000
