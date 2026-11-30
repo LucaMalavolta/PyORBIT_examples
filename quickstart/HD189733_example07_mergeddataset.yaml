@@ -1,6 +1,6 @@
 inputs:
   Merged_RV_noRML_PyORBIT:
-    file: Merged_RV_noRML_PyORBIT.dat
+    file: datasets/Merged_RV_noRML_PyORBIT.dat
     kind: RV
     models:
       - radial_velocities

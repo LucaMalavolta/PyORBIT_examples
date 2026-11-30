@@ -1,6 +1,6 @@
 inputs:
   Bouchy2005_RV01_noRML:
-    file: Bouchy2005_RV01_noRML_PyORBIT.dat
+    file: datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
     kind: RV
     models:
       - radial_velocities

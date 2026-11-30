@@ -16,27 +16,27 @@ inputs:
       - radial_velocities
   LCdata_TESS:
     file: HD189733_TESS_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_TESS
   LCdata_Bakos2006_LC06:
     file: Bakos2006_LC06_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_Ic_Cousins
   LCdata_Bakos2006_LC07:
     file: Bakos2006_LC07_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_Ic_Cousins
   LCdata_Bakos2006_LC08:
     file: Bakos2006_LC08_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_Ic_Cousins
   LCdata_Bakos2006_LC09:
     file: Bakos2006_LC09_PyORBIT.dat
-    kind: Phot
+    kind: photometry
     models:
       - lc_model_Ic_Cousins
 common:

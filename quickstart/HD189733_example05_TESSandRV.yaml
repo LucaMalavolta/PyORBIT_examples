@@ -1,11 +1,11 @@
 inputs:
   LCdata_TESS:
-    file: ./HD189733_TESS_PyORBIT.dat
+    file: datasets/HD189733_TESS_PyORBIT.dat
     kind: Phot
     models:
       - lc_model
   Bouchy2005_RV01_noRML:
-    file: Bouchy2005_RV01_noRML_PyORBIT.dat
+    file: datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
     kind: RV
     models:
       - radial_velocities
