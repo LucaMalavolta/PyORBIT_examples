@@ -74,6 +74,7 @@ models:
     limb_darkening: limb_darkening_HARPS
     planets:
       - b
+    use_improved_model: False
     star_ngrid: 201
     time_step: 49
   lc_model_TESS:

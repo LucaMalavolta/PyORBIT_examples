@@ -21,7 +21,7 @@ inputs:
       - rv_planets
   RVrevolutions_HARPS_G2:
     dataset_2d: True
-    file: ./datasets/ccf_rmr_HARPS_G2_prefit_original.pkl
+    file: ./datasets/ccf_rmr_HARPS_G2_prefit_improved.pkl
     kind: CCF
     models:
       - rossiter_mclaughlin

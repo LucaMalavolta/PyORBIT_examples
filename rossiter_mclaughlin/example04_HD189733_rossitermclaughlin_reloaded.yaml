@@ -20,12 +20,12 @@ inputs:
     models:
       - rv_planets
   RMreloaded_night01:
-    file: datasets/RVfile_2007-07-19_PyORBIT.dat
+    file: datasets/ccf_rmr_HARPS_G2_postfit_2007-07-19_reloaded.dat
     kind: radial_velocities
     models:
       - rossiter_mclaughlin
   RMreloaded_night02:
-    file: datasets/RVfile_2007-08-28_PyORBIT.dat
+    file: datasets/ccf_rmr_HARPS_G2_postfit_2007-08-28_reloaded.dat
     kind: radial_velocities
     models:
       - rossiter_mclaughlin
