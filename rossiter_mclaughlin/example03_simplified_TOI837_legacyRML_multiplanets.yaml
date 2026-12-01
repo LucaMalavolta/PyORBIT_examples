@@ -29,10 +29,10 @@ common:
         P: Linear
         K: Linear
       fixed:
-        P: 8.3249059
-        Tc: 2290.51598
-        b: 0.9522
-        R_Rs: 0.0831
+        P: 4.3249059
+        Tc: 3763.61598
+        b: 0.5522
+        R_Rs: 0.1831
   spectrograph:
     priors:
       instrumental_broadening: ['Gaussian', 0.91, 0.01]
