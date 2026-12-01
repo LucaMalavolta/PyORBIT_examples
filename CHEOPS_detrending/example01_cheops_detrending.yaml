@@ -1,0 +1,56 @@
+inputs:
+  LCdata_CHEOPS:
+    file: datasets/CHEOPS_anyplanet_PyORBIT.dat
+    kind: photometry
+    ancillary: datasets/CHEOPS_anyplanet_PyORBIT_ancillary.dat
+    models:
+      - lc_model
+      - cheops_detrending
+      - normalization
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        P: [8.16, 8.18]
+        Tc: [9052.40, 9052.42] # 1st transit of last CHEOPS visit
+      spaces:
+        P: Linear
+      priors:
+        Tc: ['Gaussian', 9052.4125346032, 0.0006873948]
+        P: ['Gaussian', 8.1587150, 0.00001]
+  star:
+    star_parameters:
+      priors:
+        mass: ['Gaussian', 1.03, 0.05] #Lacedelli+2020 paramaters
+        radius: ['Gaussian', 0.95, 0.05]
+        density: ['Gaussian', 1.03, 0.05]
+    limb_darkening:
+      kind: limb_darkening
+      type: ld_quadratic
+      parametrization: Kipping
+models:
+  cheops_detrending:
+    fit_roll_angle: True
+    #fixed:
+    #  dfdsinphi: 0.23400000
+  lc_model:
+    kind: batman_transit
+    planets:
+      - b
+  normalization:
+    kind: local_normalization_factor
+parameters:
+  Tref: 8500.000
+solver:
+  pyde:
+    ngen: 50000
+    npop_mult: 8
+  emcee:
+    npop_mult: 8
+    nsteps: 200000
+    nsave: 25000
+    nburn: 30000
+    thin: 100
+  recenter_bounds: True
