@@ -1,0 +1,99 @@
+inputs:
+  LCdata_TESS:
+    file: ./datasets/HD189733_TESS_PyORBIT.dat
+    kind: photometry
+    models:
+      - lc_model_TESS
+  Bouchy2005_RV01_noRML:
+    file: ./datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
+    kind: radial_velocities
+    models:
+      - rv_planets
+  RV_Winn2006_noRML:
+    file: ./datasets/Winn2006_RV02_noRML_PyORBIT.dat
+    kind: radial_velocities
+    models:
+      - rv_planets
+  Boisse2009_RV03_noRML:
+    file: ./datasets/Boisse2009_RV03_noRML_PyORBIT.dat
+    kind: radial_velocities
+    models:
+      - rv_planets
+  RVrevolutions_HARPS_G2:
+    dataset_2d: True
+    file: ./datasets/ccf_rmr_HARPS_G2_prefit_original.pkl
+    kind: CCF
+    models:
+      - rossiter_mclaughlin
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      boundaries:
+        P: [2.215, 2.220]
+        K: [0.01, 400.0]
+        Tc: [2459770.35,2459770.45]
+        e: [0.00, 0.95]
+      spaces:
+        P: Linear
+        K: Linear
+  star:
+    star_parameters:
+      use_stellar_rotation: True
+      use_cosine_stellar_inclination: True
+      convective_order: 0
+      use_differential_rotation: False
+      priors:
+        mass: ['Gaussian', 0.79, 0.08]
+        radius: ['Gaussian', 0.75 , 0.01]
+        density: ['Gaussian', 1.87, 0.20] #in Solar unit!!!!!!!
+        rotation_period: ['Gaussian', 12.00, 1.00]
+        v_sini: ['Gaussian', 3.0, 0.5] # Average from literature
+        macroturbulence: ['Gaussian', 3.5, 0.5] #Moutou et al. (2020)
+    limb_darkening_TESS:
+      model: ld_quadratic
+      parametrization: Kipping
+    limb_darkening_HARPS:
+      model: ld_quadratic
+      priors:
+        ld_c1: ['Gaussian', 0.57, 0.02]
+        ld_c2: ['Gaussian', 0.14, 0.03]
+  spectrograph_HARPS:
+    model: spectrograph
+    priors:
+      instrumental_broadening: ['Gaussian', 1.108, 0.01] #Espresso: 0.91, 0.01
+      measured_ccf_width: ['Gaussian', 7.73, 0.05]
+models:
+  rv_planets:
+    planets:
+      - b
+  rossiter_mclaughlin:
+    model: rossitermclaughlin_revolutions
+    spectrograph: spectrograph_HARPS
+    limb_darkening: limb_darkening_HARPS
+    planets:
+      - b
+    use_improved_model: True
+    star_ngrid: 201
+    time_step: 49
+  lc_model_TESS:
+    model: pytransit_transit
+    limb_darkening: limb_darkening_TESS
+    planets:
+      - b
+parameters:
+  Tref: 2459500.00
+solver:
+  pyde:
+    ngen: 100000
+    npop_mult: 4
+  emcee:
+    npop_mult: 4
+    nsteps: 50000
+    nburn: 20000
+    nsave: 10000
+    thin: 100
+  nested_sampling:
+    nlive: 1000
+  recenter_bounds: True
