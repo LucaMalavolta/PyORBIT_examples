@@ -87,7 +87,7 @@ models:
     planets:
       - b
   rossiter_mclaughlin:
-    model: rossitermclaughlin_multiplanets
+    model: rossitermclaughlin_multiplanets_legacy
     spectrograph: spectrograph_HARPS
     limb_darkening: limb_darkening_HARPS
     planets:
