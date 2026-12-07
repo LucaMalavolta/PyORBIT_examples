@@ -47,9 +47,9 @@ common:
       priors:
         mass: ['Gaussian', 0.644, 0.02]
         radius: ['Gaussian', 0.634, 0.015]
-        pm_ra:  ['Gaussian', -75.412, 1]
-        pm_dec:  ['Gaussian', 18.063, 1]
-        parallax:  ['Gaussian', 13.5448, 1]
+        #pm_ra:  ['Gaussian', -75.412, 1]
+        #pm_dec:  ['Gaussian', 18.063, 1]
+        #parallax:  ['Gaussian', 13.5448, 1]
 models:
   rv_planets:
     planets:
@@ -81,7 +81,7 @@ solver:
     npop_mult: 4
     nsteps:  50000
     nburn: 30000
-    #nsave: 10000
+    nsave: 1000
     thin: 100
     use_threading_pool: True
   recenter_bounds: True
