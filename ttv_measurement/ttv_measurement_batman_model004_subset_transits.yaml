@@ -41,7 +41,7 @@ models:
       - b
     use_shared_ttvs: True
 parameters:
-  Tref: 0000.00
+  reference_time: 0000.00
   use_tex: False
   cpu_threads: 16
 solver:

@@ -25,7 +25,7 @@ common:
         P: [570.0, 580.0]          # days
         M_Me: [100.0, 10000.0]     # Earth masses
         e: [0.0, 0.95]
-        mean_long: [0.0, 360.0]    # lambda(Tref), not M0
+        mean_long: [0.0, 360.0]    # lambda(reference_time), not M0
         i: [0.0, 180.00]            # degrees
         Omega: [300.0, 4000.0]        # degrees, north through east
         #K: [200,500]
@@ -65,7 +65,7 @@ models:
 parameters:
   # This is the ONE common epoch for mean_long, position offsets, proper motions,
   # Gaia astrometry, and RVs. Every input time must use the same numerical basis.
-  Tref: 2457936.875 
+  reference_time: 2457936.875 
   cpu_threads : 60
 plot_parameters:
   low_ram_plot: True

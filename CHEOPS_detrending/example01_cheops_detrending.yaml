@@ -42,7 +42,7 @@ models:
   normalization:
     kind: local_normalization_factor
 parameters:
-  Tref: 8500.000
+  reference_time: 8500.000
 solver:
   pyde:
     ngen: 50000

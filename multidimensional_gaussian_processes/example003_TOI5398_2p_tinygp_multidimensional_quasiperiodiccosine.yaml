@@ -111,7 +111,7 @@ models:
         cos_amp: [-20.0, 20.0]
       derivative: False
 parameters:
-  Tref: 59600.0
+  reference_time: 59600.0
   use_tex: False
   safe_reload: True
   low_ram_plot: True

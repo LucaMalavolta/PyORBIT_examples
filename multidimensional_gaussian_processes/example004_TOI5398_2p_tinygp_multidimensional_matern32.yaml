@@ -92,7 +92,7 @@ models:
         matern32_multigp_sigma: [-0.05, 0.05]
       derivative: False
 parameters:
-  Tref: 59600.0
+  reference_time: 59600.0
   use_tex: False
   safe_reload: True
   low_ram_plot: True

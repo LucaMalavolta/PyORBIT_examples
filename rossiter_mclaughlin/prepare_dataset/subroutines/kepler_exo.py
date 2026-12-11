@@ -228,7 +228,7 @@ def kepler_true_anomaly_orbital_distance(BJD0, Tcent0, Period, e0, omega0, a_sm)
 
 
 def kepler_phase2Tc_Tref(Period, phase, e0, omega0):
-    # The closest Tcent after Tref is given back
+    # The closest Tcent after reference_time is given back
     TrAn = np.pi / 2 - omega0
     EccAn = 2. * np.arctan(np.sqrt((1.0 - e0) / (1.0 + e0)) * np.tan(TrAn / 2.0))
     MeAn = EccAn - e0 * np.sin(EccAn)
@@ -236,7 +236,7 @@ def kepler_phase2Tc_Tref(Period, phase, e0, omega0):
 
 
 def kepler_Tc2phase_Tref(Period, Tcent, e0, omega0):
-    # The closest Tcent after Tref is given back
+    # The closest Tcent after reference_time is given back
     TrAn = np.pi / 2 - omega0
     EccAn = 2. * np.arctan(np.sqrt((1.0 - e0) / (1.0 + e0)) * np.tan(TrAn / 2.0))
     MeAn = EccAn - e0 * np.sin(EccAn)

@@ -83,7 +83,7 @@ models:
       - b
       - c
 parameters:
-  Tref: 0.0
+  reference_time: 0.0
   use_tex: False
   low_ram_plot: True
   cpu_threads: 128

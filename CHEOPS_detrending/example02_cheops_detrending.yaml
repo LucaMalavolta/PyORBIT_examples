@@ -47,7 +47,7 @@ models:
         poly_c1: [-1.0, 1.0]
         poly_c2: [-1.0, 1.0]
 parameters:
-  Tref: 8500.000
+  reference_time: 8500.000
 solver:
   pyde:
     ngen: 50000

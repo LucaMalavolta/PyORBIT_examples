@@ -96,7 +96,7 @@ models:
         Hamp: [0.0, 0.05]
         Camp: [0.0, 0.05]
 parameters:
-  Tref: 59600.0
+  reference_time: 59600.0
   use_tex: False
   safe_reload: True
   low_ram_plot: True

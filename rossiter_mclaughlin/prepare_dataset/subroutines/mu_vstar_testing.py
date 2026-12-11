@@ -26,11 +26,11 @@ def compute_mu_vstar_grid(bjd, exptime, star_dict, planet_dict, input_ngrid=51, 
 
     if planet_dict['orbit'] == 'circular':
         # Tcent is assumed as reference time
-        Tref = planet_dict['Tc']
+        reference_time = planet_dict['Tc']
         Tcent_Tref = 0.000
     else:
-        Tref = planet_dict['reference_time']
-        Tcent_Tref = planet_dict['Tc'] - Tref
+        reference_time = planet_dict['reference_time']
+        Tcent_Tref = planet_dict['Tc'] - reference_time
 
     inclination_rad = planet_dict['i'] * constants.deg2rad
     omega_rad = planet_dict['omega'] * constants.deg2rad
@@ -129,7 +129,7 @@ def compute_mu_vstar_grid(bjd, exptime, star_dict, planet_dict, input_ngrid=51, 
         bjd_oversampling = np.linspace(bjd_value - half_time, bjd_value + half_time, n_oversampling, dtype=np.double)
 
         true_anomaly, orbital_distance_ratio = kepler_true_anomaly_orbital_distance(
-            bjd_oversampling - Tref,
+            bjd_oversampling - reference_time,
             Tcent_Tref,
             planet_dict['P'],
             planet_dict['e'],

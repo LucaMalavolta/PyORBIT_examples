@@ -101,7 +101,7 @@ models:
   rv_planets:
     planets: b
 parameters:
-  Tref: 0000.00
+  reference_time: 0000.00
 solver:
   pyde:
     ngen: 50000

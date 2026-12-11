@@ -41,7 +41,7 @@ models:
   harmonics:
     common: harmonics
 parameters:
-  Tref: 6000.0 # Values from Isochrone fit analysis
+  reference_time: 6000.0 # Values from Isochrone fit analysis
 solver:
   pyde:
     ngen: 20000

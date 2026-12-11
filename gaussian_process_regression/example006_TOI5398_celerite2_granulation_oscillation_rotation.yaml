@@ -80,7 +80,7 @@ models:
     supersample_factor: 1
     exposure_time: 120.00  
 parameters:
-  Tref: 2459600
+  reference_time: 2459600
   use_tex: False
   safe_reload: False
 solver:
