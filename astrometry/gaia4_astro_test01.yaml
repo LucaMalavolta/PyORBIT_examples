@@ -28,7 +28,7 @@ common:
         e: [0.0, 0.95]
         mean_long: [0.0, 360.0]    # lambda(reference_time), not M0
         i: [0.0, 180.00]            # degrees
-        Omega: [300.0, 4000.0]        # degrees, north through east
+        Omega: [0.0, 360.0]        # degrees, north through east
         K: [200,500]
       spaces:
         P: Linear
