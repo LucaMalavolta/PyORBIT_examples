@@ -1,0 +1,128 @@
+# Run from this directory in Conda pyorbit with the WSL checkout on PYTHONPATH.
+# PYTHONPATH="$HOME/CODE/PyORBIT" pyorbit_run emcee example08_HD189733_joint_ccf_rm_analytical.yaml
+output: HD189733_joint_ccf_rm_analytical
+
+inputs:
+  CCF_HARPS_2007-07-19:
+    # First ccf_master row of prepare_dataset/ccf_rmr_HARPS_G2_prefit_2007-07-19_improved.pkl.
+    # All master rows are identical. The uncertainty is the standard deviation at |RV| > 13 km/s.
+    file: ./datasets/ccf_HARPS_G2_out_of_transit_2007-07-19.dat
+    kind: spectral_profile
+    models: [out_of_transit_ccf]
+    boundaries:
+      jitter_0: [0.00005, 0.020]
+    starts:
+      jitter_0: 0.0025
+  RV_HARPS_2007-08-28:
+    # A different night keeps the velocities independent of the CCF exposures.
+    file: ./datasets/RVfile_2007-08-28_PyORBIT.dat
+    kind: radial_velocity
+    models: [rv_planets, rossiter_mclaughlin]
+    boundaries:
+      offset_0: [-2250.0, -2190.0]
+      jitter_0: [0.02, 20.0]
+    starts:
+      offset_0: -2220.9
+      jitter_0: 2.0
+
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Eastman2013_Tcent
+      use_scaled_semimajor_axis: True
+      use_inclination: True
+      # Ephemeris and geometry from the CCF preparation notebook.
+      fixed:
+        P: 2.21857486
+        Tc: 2459770.410439
+        K: 200.56  # m/s
+        R_Rs: 0.15192
+        a_Rs: 8.856
+        i: 85.785
+      boundaries:
+        lambda: [-45.0, 45.0]
+      starts:
+        lambda: 2.0
+
+  star:
+    star_parameters:
+      convective_order: 2
+      fixed:
+        mass: 0.79
+        radius: 0.75
+      boundaries:
+        # PyORBIT derives v_sini from the equatorial speed and inclination.
+        veq_star: [1.5, 8.0]  # km/s
+        i_star: [30.0, 150.0]  # degrees
+        alpha_rotation: [0.0, 0.65]
+        convective_c1: [0.0, 1.5]  # km/s
+        convective_c2: [-1.8, 0.0]  # km/s
+        natural_contrast: [0.45, 1.0]
+        natural_broadening: [2.5, 6.5]  # intrinsic FWHM in km/s
+        macroturbulence: [1.0, 6.0]
+      priors:
+        macroturbulence: [Gaussian, 3.5, 0.5]
+      starts:
+        veq_star: 3.35
+        i_star: 75.0
+        alpha_rotation: 0.18
+        convective_c1: 0.25
+        convective_c2: -0.60
+        natural_contrast: 0.78
+        natural_broadening: 4.9
+        macroturbulence: 3.5
+    limb_darkening_HARPS:
+      model: ld_square-root
+      # Fixed coefficients approximate the quadratic law in example07,
+      # using the projected area of each annulus as its fit weight.
+      fixed:
+        ld_c1: 0.4230
+        ld_c2: 0.37485
+
+  spectrograph_HARPS:
+    model: spectrograph
+    use_instrument_rv_offset: True
+    rv_min: -19.0
+    rv_max: 19.0
+    rv_step: 0.25
+    fixed:
+      instrumental_broadening: 1.108  # Gaussian sigma in km/s
+    boundaries:
+      line_rv_offset: [-0.15, 0.15]  # CCF zero point in km/s
+    starts:
+      line_rv_offset: 0.001
+
+models:
+  out_of_transit_ccf:
+    model: spectral_rotation
+    use_differential_rotation: True
+    star_parameters: star_parameters
+    limb_darkening: limb_darkening_HARPS
+    spectrograph: spectrograph_HARPS
+  rv_planets:
+    planets: [b]
+  rossiter_mclaughlin:
+    model: rossitermclaughlin
+    # Use the analytical CCF of the unobscured disc as the stellar baseline.
+    use_analytical_ccf: True
+    use_differential_rotation: True
+    planets: [b]
+    star_parameters: star_parameters
+    limb_darkening: limb_darkening_HARPS
+    spectrograph: spectrograph_HARPS
+    common_parameters: [mass, radius]
+    planet_ngrid: 11
+    edge_subsamples: 16
+    time_step: 100  # seconds
+
+parameters:
+  reference_time: 2454341.55
+
+solver:
+  emcee:
+    npop_mult: 4
+    nsteps: 3000
+    nburn: 1000
+    thin: 5
+    use_threading_pool: False
