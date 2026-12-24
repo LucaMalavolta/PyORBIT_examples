@@ -1,41 +1,41 @@
 inputs:
   Bouchy2005_RV01_noRML:
-    file: Bouchy2005_RV01_noRML_PyORBIT.dat
+    file: datasets/Bouchy2005_RV01_noRML_PyORBIT.dat
     kind: radial_velocity
     models:
       - rv_planets
   Winn2006_RV02_noRML:
-    file: Winn2006_RV02_noRML_PyORBIT.dat
+    file: datasets/Winn2006_RV02_noRML_PyORBIT.dat
     kind: radial_velocity
     models:
       - rv_planets
   Boisse2009_RV03_noRML:
-    file: Boisse2009_RV03_noRML_PyORBIT.dat
+    file: datasets/Boisse2009_RV03_noRML_PyORBIT.dat
     kind: radial_velocity
     models:
       - rv_planets
   LCdata_TESS:
-    file: HD189733_TESS_PyORBIT.dat
+    file: datasets/HD189733_TESS_PyORBIT.dat
     kind: photometry
     models:
       - lc_model_TESS
   LCdata_Bakos2006_LC06:
-    file: Bakos2006_LC06_PyORBIT.dat
+    file: datasets/Bakos2006_LC06_PyORBIT.dat
     kind: photometry
     models:
       - lc_model_Ic_Cousins
   LCdata_Bakos2006_LC07:
-    file: Bakos2006_LC07_PyORBIT.dat
+    file: datasets/Bakos2006_LC07_PyORBIT.dat
     kind: photometry
     models:
       - lc_model_Ic_Cousins
   LCdata_Bakos2006_LC08:
-    file: Bakos2006_LC08_PyORBIT.dat
+    file: datasets/Bakos2006_LC08_PyORBIT.dat
     kind: photometry
     models:
       - lc_model_Ic_Cousins
   LCdata_Bakos2006_LC09:
-    file: Bakos2006_LC09_PyORBIT.dat
+    file: datasets/Bakos2006_LC09_PyORBIT.dat
     kind: photometry
     models:
       - lc_model_Ic_Cousins
@@ -83,6 +83,8 @@ models:
       - b
 parameters:
   reference_time: 2459750.00
+  fast_vectorize: True
+
 solver:
   pyde:
     ngen: 50000
