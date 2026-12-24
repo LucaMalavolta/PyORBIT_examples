@@ -1,0 +1,102 @@
+inputs:
+  LCdata:
+    file: twoplanets_transits/WASP47_simulated_instrument00.dat
+    kind: photometry
+    models: [lc_model]
+    starts:
+      jitter: 0.00005
+  RVdata:
+    file: twoplanets_transits/WASP47_simulated_RV.dat
+    kind: radial_velocity
+    models: [rv_model]
+    boundaries:
+      jitter: [0.0, 10.0]
+      offset: [-30.0, 30.0]
+    starts:
+      jitter: 1.0
+      offset: 8.0
+
+common:
+  planets:
+    b:
+      orbit: keplerian
+      parametrization: Eastman2013
+      use_linear_ephemeris: True
+      TTV_Tc_flag: id_transit_b
+      boundaries:
+        P: [4.15, 4.17]
+        e: [0.0, 0.2]
+        K: [80.0, 140.0]
+      spaces:
+        K: Linear
+      starts:
+        K: 110.0
+        e: 0.005
+        omega: 45.0
+        R_Rs: 0.100
+        b: 0.169
+        Tc_0: 2.170000
+        Tc_1: 6.329845
+        Tc_2: 10.489228
+        Tc_3: 14.647916
+        Tc_4: 18.806257
+        Tc_5: 22.965061
+    c:
+      orbit: keplerian
+      parametrization: Eastman2013
+      use_linear_ephemeris: True
+      TTV_Tc_flag: id_transit_c
+      boundaries:
+        P: [9.01, 9.05]
+        e: [0.0, 0.2]
+        K: [2.0, 30.0]
+      spaces:
+        K: Linear
+      starts:
+        K: 14.0
+        e: 0.005
+        omega: 45.0
+        R_Rs: 0.050
+        b: 0.284
+        Tc_0: 1.970000
+        Tc_1: 11.001195
+        Tc_2: 20.031928
+  star:
+    star_parameters:
+      priors:
+        mass: ['Gaussian', 1.05, 0.04]
+        radius: ['Gaussian', 1.15, 0.04]
+        density: ['Gaussian', 0.70, 0.10]
+      starts:
+        density: 0.70
+    limb_darkening:
+      model: limb_darkening
+      type: ld_quadratic
+      priors:
+        ld_c1: ['Gaussian', 0.50, 0.05]
+        ld_c2: ['Gaussian', 0.10, 0.05]
+      starts:
+        ld_c1: 0.50
+        ld_c2: 0.10
+
+models:
+  lc_model:
+    model: batman_transit_ttv_ancillary
+    planets: [b, c]
+    use_shared_ttv: True
+  rv_model:
+    model: radial_velocities
+    planets: [b, c]
+
+parameters:
+  reference_time: 0.0
+  use_tex: False
+  cpu_threads: 1
+
+solver:
+  emcee:
+    npop_mult: 4
+    nsteps: 1200
+    nburn: 600
+    thin: 10
+    use_threading_pool: False

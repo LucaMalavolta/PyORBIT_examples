@@ -50,3 +50,6 @@ docs/_build
 dist/
 pyorbit.egg-info/
 pyorbit_package.egg-info/
+
+# Output of the two-planet joint TTV and RV example
+/ttv_measurement/ttv_twoplanets_batman_model017_joint_rv/
