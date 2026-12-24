@@ -40,7 +40,6 @@ models:
       - b
 parameters:
   reference_time: 2459750.00
-  fast_vectorize: False
 solver:
   pyde:
     ngen: 50000
