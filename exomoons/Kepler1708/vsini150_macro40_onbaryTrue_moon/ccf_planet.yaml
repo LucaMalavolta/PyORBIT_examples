@@ -1,0 +1,89 @@
+output: Kepler1708_vsini150_macro40_onbaryTrue_moon_ccf_planet
+inputs:
+  ccf:
+    file: ./Kepler1708/vsini150_macro40_onbaryTrue_moon/ccf.pkl
+    kind: spectral_profile
+    models:
+    - rm
+    dataset_2d: true
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Standard_Tc
+      use_time_inferior_conjunction: true
+      use_scaled_semimajor_axis: true
+      use_inclination: true
+      boundaries:
+        Tc:
+        - -0.15
+        - 0.15
+        R_Rs:
+        - 0.07301866728275862
+        - 0.10952800092413793
+      starts:
+        Tc: 1.0e-08
+        R_Rs: 0.09127333410344828
+      fixed:
+        P: 737.1131
+        e: 0.0
+        lambda: 0.0
+        omega: 90.0
+        i: 90.0
+        a_Rs: 352.50072981034475
+        M_Me: 1462.3132734203452
+        Omega: 0.0
+  star:
+    star_parameters:
+      convective_order: 0
+      priors: {}
+      use_stellar_radius: true
+      fixed:
+        radius: 1.0
+        mass: 1.0
+        v_sini: 15.0
+        i_star: 90.0
+        alpha_rotation: 0.0
+        macroturbulence: 4.0
+        natural_contrast: 0.5
+        natural_broadening: 1.5
+    limb_darkening:
+      model: ld_quadratic
+      parametrization: Standard
+      fixed:
+        ld_c1: 0.576
+        ld_c2: 0.1377
+  spectrograph:
+    model: spectrograph
+    rv_min: -20.0
+    rv_max: 20.0
+    rv_step: 0.5
+    fixed:
+      instrumental_broadening: 1.108
+models:
+  rm:
+    model: rml_fullmodel_multiplanets
+    spectrograph: spectrograph
+    planets:
+    - b
+    limb_darkening: limb_darkening
+    star_ngrid: 501
+    planet_ngrid: 21
+    moon_ngrid: 11
+    time_step: 50.0
+    edge_subsamples: 64
+    edge_limb_cells: 4.0
+    cell_quad: 4
+    exposure_time: 900.0
+    orbital_parameters_of_planet: false
+parameters:
+  reference_time: 0.0
+  gpu: false
+solver:
+  emcee:
+    npop_mult: 4
+    nsteps: 1000
+    nburn: 200
+    thin: 1
+    starts_relative_dispersion: false
+  recenter_bounds: false

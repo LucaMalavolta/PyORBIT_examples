@@ -1,0 +1,114 @@
+output: Jupiter_Earth_vsini80_macro0_onbaryTrue_nomoon_rv_photometry_planet_moon
+inputs:
+  rv:
+    file: ./Jupiter_Earth/vsini80_macro0_onbaryTrue_nomoon/rv.dat
+    kind: radial_velocities
+    models:
+    - rm
+  photometry:
+    file: ./Jupiter_Earth/vsini80_macro0_onbaryTrue_nomoon/photometry.dat
+    kind: photometry
+    models:
+    - rm
+common:
+  planets:
+    b:
+      orbit: circular
+      parametrization: Standard_Tc
+      use_time_inferior_conjunction: true
+      use_scaled_semimajor_axis: true
+      use_inclination: true
+      boundaries:
+        Tc:
+        - -0.15
+        - 0.15
+        R_Rs:
+        - 0.08217471264367816
+        - 0.12326206896551724
+      starts:
+        Tc: 1.0e-08
+        R_Rs: 0.1027183908045977
+      fixed:
+        P: 4333.0
+        e: 0.0
+        lambda: 0.0
+        omega: 90.0
+        i: 90.0
+        a_Rs: 1117.685240862069
+        M_Me: 317.8941898739881
+        Omega: 0.0
+  star:
+    star_parameters:
+      convective_order: 0
+      priors: {}
+      use_stellar_radius: true
+      fixed:
+        radius: 1.0
+        mass: 1.0
+        v_sini: 8.0
+        i_star: 90.0
+        alpha_rotation: 0.0
+        macroturbulence: 0.0
+        natural_contrast: 0.5
+        natural_broadening: 1.5
+    limb_darkening:
+      model: ld_quadratic
+      parametrization: Standard
+      fixed:
+        ld_c1: 0.576
+        ld_c2: 0.1377
+  spectrograph:
+    model: spectrograph
+    rv_min: -20.0
+    rv_max: 20.0
+    rv_step: 0.125
+    fixed:
+      instrumental_broadening: 1.108
+  exomoons:
+    moon:
+      orbit: circular
+      parametrization: Standard_Tc
+      boundaries:
+        em_Tc:
+        - -0.73217
+        - 4.73217
+        em_R_Rs:
+        - 0.0009163989367816091
+        - 0.018327978735632182
+      starts:
+        em_Tc: 2.0
+        em_R_Rs: 0.009163989367816091
+      fixed:
+        em_P: 27.3217
+        em_e: 0.0
+        em_omega: 90.0
+        em_i: 90.0
+        em_M_Me: 1.0
+models:
+  rm:
+    model: rml_classic_exomoon
+    spectrograph: spectrograph
+    planets:
+    - b
+    limb_darkening: limb_darkening
+    exomoon: moon
+    star_ngrid: 501
+    planet_ngrid: 21
+    moon_ngrid: 11
+    time_step: 50.0
+    edge_subsamples: 64
+    edge_limb_cells: 4.0
+    cell_quad: 4
+    exposure_time: 900.0
+    orbital_parameters_of_planet: false
+parameters:
+  reference_time: 0.0
+  gpu: false
+solver:
+  emcee:
+    npop_mult: 4
+    nsteps: 1000
+    nburn: 200
+    thin: 1
+    starts_relative_dispersion: false
+  recenter_bounds: false
